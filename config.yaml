@@ -1,0 +1,84 @@
+# OpenClaw Smart Router Configuration
+# By 妙趣AI (miaoquai.com)
+
+# Model tiers with pricing and capabilities
+tiers:
+  fast:
+    models:
+      - "claude-haiku-4-5-20250514"
+      - "gpt-4o-mini"
+      - "gemini-2.0-flash"
+    max_tokens: 8192
+    cost_per_1m_input: 0.80
+    cost_per_1m_output: 4.00
+    description: "Quick tasks: edits, formatting, simple Q&A"
+    
+  balanced:
+    models:
+      - "claude-sonnet-4-20250514"
+      - "gpt-4o"
+      - "gemini-2.5-pro"
+    max_tokens: 16384
+    cost_per_1m_input: 3.00
+    cost_per_1m_output: 15.00
+    description: "Medium tasks: coding, analysis, writing"
+    
+  power:
+    models:
+      - "claude-opus-4-20250115"
+      - "o1"
+      - "gemini-2.5-pro-preview"
+    max_tokens: 32768
+    cost_per_1m_input: 15.00
+    cost_per_1m_output: 75.00
+    description: "Complex tasks: architecture, research, multi-step reasoning"
+
+# Routing rules
+routing:
+  # Complexity score thresholds
+  fast_threshold: 4
+  power_threshold: 7
+  
+  # Boost factors (add to base score)
+  code_length_boost: 0.01  # per character of code context
+  context_size_boost: 0.005  # per KB of context
+  reasoning_keywords_boost: 2  # for complexity keywords
+  
+  # Keywords suggesting complexity
+  complex_keywords:
+    - "architect"
+    - "optimize"
+    - "debug complex"
+    - "multi-step"
+    - "analyze and compare"
+    - "refactor entire"
+    - "design system"
+    - "security audit"
+    - "performance profiling"
+    - "scale"
+    - "migrate"
+    - "integrate"
+    - "multi-agent"
+    
+  # Keywords suggesting simplicity
+  simple_keywords:
+    - "format"
+    - "rename"
+    - "fix typo"
+    - "add comment"
+    - "sort"
+    - "convert"
+    - "update readme"
+    - "change config"
+    - "add logging"
+
+# Fallback chain if primary model fails
+fallback:
+  - "balanced"
+  - "power"
+
+# Optional: Budget limits
+budget:
+  # daily_limit_usd: 10.00
+  # alert_threshold: 0.8
+  # emergency_tier: "fast"

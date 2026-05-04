@@ -1,0 +1,8 @@
+{"task": "Fix typo in README.md", "context": {"file_count": 1}}
+{"task": "Write a Python function to validate email addresses", "context": {"file_count": 1, "code_length": 500}}
+{"task": "Design a microservices architecture for payment processing", "context": {"file_count": 20, "code_length": 50000}}
+{"task": "Add comments to the authentication module", "context": {"file_count": 3, "code_length": 2000}}
+{"task": "Optimize database queries for better performance", "context": {"file_count": 10, "code_length": 15000}}
+{"task": "Rename variable from temp to result", "context": {"file_count": 1, "code_length": 100}}
+{"task": "Security audit of the API endpoints", "context": {"file_count": 15, "code_length": 25000}}
+{"task": "Update the version number", "context": {"file_count": 1}}
